@@ -40,6 +40,9 @@ main{max-width:68rem}
 .feature img{width:9rem}
 .feature div{flex-basis:10rem}
 @media(max-width:40rem){.split{grid-template-columns:1fr}}
+footer{margin-top:3rem;text-align:center;padding:2rem 1.5rem;border-radius:999px 999px 14px 14px;background:linear-gradient(100deg,#5b2a86,#a44fbf,#5b2a86);color:#fff}
+footer h2{color:#fff;margin:0}
+footer .button{background:#fff;color:#3a1a5e}
 </style>
 </head>
 <body>
@@ -55,9 +58,11 @@ main{max-width:68rem}
 </header>
 <div class="split">
 <section>
-  <h2>About</h2>
-  <p>I’m an engineer with a PhD in chemistry. Before SpaceX, I was a postdoctoral researcher and physical chemistry lecturer at the University of Oxford. I earned my PhD at Washington State University and my BS in physics at Central Washington University.</p>
+  <h2>About me</h2>
+  <p>Hi, I’m Jessica! I’m a space laser engineer with a PhD in physical chemistry, currently working on Starlink at SpaceX.</p>
+  <p>Before that, I was a postdoctoral research associate and physical chemistry lecturer at the University of Oxford. I earned my PhD from Washington State University in 2023 and my BS in physics from Central Washington University in 2018.</p>
   <p>My background includes building custom microscopes, super-resolution light microscopy, and designing and fabricating optical and electronic systems.</p>
+  <p>I’m passionate about the power of light and building next-generation hardware, for everything from the smallest biological systems to outer space. On a personal note, I’m especially interested in how we can apply science to women’s health.</p>
 </section>
 <section class="feature">
   <h2>Featured publication</h2>
@@ -68,6 +73,7 @@ main{max-width:68rem}
   </div>
 </section>
 </div>
+<div class="split">
 <section>
   <h2>Publications</h2>
   <ul>
@@ -85,11 +91,12 @@ main{max-width:68rem}
     <li><a href="https://www.cell.com/biophysj/fulltext/S0006-3495(19)33166-2">A Single Particle Tracking Study of More Natively Folded Recombinant Human Aquaporin-4 Orthogonal Array of Particles</a><br>Biophysical Society Annual Meeting, 2020.</li>
   </ul>
 </section>
-<section>
+</div>
+<footer>
   <h2>Contact me</h2>
   <p>Questions about science, optics or space? Say hello.</p>
   <a class="button" id="mail" href="https://www.linkedin.com/in/jessicac/">Email me</a>
-</section>
+</footer>
 </main>
 <script>
 document.getElementById('mail').href='mai'+'lto:'+['jessicadcarder','gmail.com'].join('@');
