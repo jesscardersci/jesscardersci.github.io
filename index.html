@@ -20,9 +20,21 @@ nav{display:flex;gap:1.5rem}
 section{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1.5rem}
 h2{font-size:1.35rem;margin:0 0 1rem}
 li{margin-bottom:.8rem}
+
+:root{color-scheme:dark;--bg:#1b0f2b;--ink:#f6f0fa;--soft:#cbbbd8;--accent:#e3a6f0;--rule:#4d3566}
+body{background:radial-gradient(ellipse at 80% 0,#4a2170 0,transparent 55%),radial-gradient(ellipse at 0 70%,#3a1a5e 0,transparent 50%),var(--bg);min-height:100vh}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+img{border:1px solid var(--rule);box-shadow:0 0 45px #a45ccc66}
+section{background:#2a1a3fcc;border:1px solid var(--rule);border-radius:14px;padding:1.5rem 1.8rem}
+.feature{display:flex;flex-wrap:wrap;gap:1.8rem;align-items:center}
+.feature div{flex:1 1 16rem}
+.feature img{width:12rem}
+small{color:var(--soft)}
+.button{display:inline-block;background:var(--accent);color:#1b0f2b;padding:.6rem 1.6rem;border-radius:2rem;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
 <main>
 <header>
   <img src="photo.jpg" alt="Jessica D. Carder">
@@ -37,6 +49,14 @@ li{margin-bottom:.8rem}
   <p>I’m an engineer with a PhD in chemistry. Before SpaceX, I was a postdoctoral researcher and physical chemistry lecturer at the University of Oxford. I earned my PhD at Washington State University and my BS in physics at Central Washington University.</p>
   <p>My background includes building custom microscopes, super-resolution light microscopy, and designing and fabricating optical and electronic systems.</p>
 </section>
+<section class="feature">
+  <img src="cover.jpg" alt="Cover of The Journal of Physical Chemistry B, January 25, 2024">
+  <div>
+    <h2>Featured publication</h2>
+    <p><a href="https://doi.org/10.1021/acs.jpcb.3c04529">Thermodynamics and S-Palmitoylation Dependence of Interactions Between Human Aquaporin-4 M1 Tetramers in Model Membranes</a></p>
+    <small>Cover: The Journal of Physical Chemistry B, © American Chemical Society</small>
+  </div>
+</section>
 <section>
   <h2>Publications</h2>
   <ul>
@@ -44,6 +64,27 @@ li{margin-bottom:.8rem}
     <li><a href="https://doi.org/10.1021/acs.jpcb.1c09358">Thermodynamic Driving Forces of Redox Dependent CPR Insertion into ER Biomimetic Membranes</a><br>Michael J. Martinez, Jessica D. Carder, et al. <em>Journal of Physical Chemistry B</em>, 2023.</li>
   </ul>
 </section>
+<section>
+  <h2>Contact me</h2>
+  <p>Questions about science, optics or space? Say hello.</p>
+  <a class="button" id="mail" href="https://www.linkedin.com/in/jessicac/">Email me</a>
+</section>
 </main>
+<script>
+document.getElementById('mail').href='mai'+'lto:'+['jessicadcarder','gmail.com'].join('@');
+const c=document.getElementById('sky'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,stars,sats;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;
+ stars=Array.from({length:Math.min(220,W*H/6000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6}));
+ sats=Array.from({length:6},(_,i)=>({x:W*i/6,y:H*(.1+Math.random()*.8),v:.12+Math.random()*.15}));draw(0)}
+function draw(t){x.clearRect(0,0,W,H);
+ for(const s of stars){x.globalAlpha=.45+.45*Math.sin(t/900+s.p);x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}
+ sats.forEach((a,i)=>{if(!still)a.x=(a.x+a.v)%W;const b=sats[(i+1)%sats.length];
+  if(Math.abs(a.x-b.x)<W/2){x.globalAlpha=.22;x.strokeStyle='#e3a6f0';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
+   const k=(t/2500+i/6)%1;x.globalAlpha=.9;x.fillStyle='#f3c4ff';x.beginPath();x.arc(a.x+(b.x-a.x)*k,a.y+(b.y-a.y)*k,2,0,7);x.fill()}
+  x.globalAlpha=.9;x.fillStyle='#fff';x.fillRect(a.x-2,a.y-2,4,4)})}
+function loop(t){draw(t);requestAnimationFrame(loop)}
+addEventListener('resize',size);size();if(!still)requestAnimationFrame(loop);
+</script>
 </body>
 </html>
